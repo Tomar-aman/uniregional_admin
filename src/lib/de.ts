@@ -368,7 +368,7 @@ export const de: Record<string, string> = {
   "Start screen": "Startseite",
   "Texts on the app's home screen.": "Texte auf der Startseite der App.",
   "Badge": "Badge",
-  "\"Abi Azubi\" is shown in the brand colours.": "„Abi Azubi“ wird in den Markenfarben angezeigt.",
+  "\"UniRegional\" is shown in the brand colours.": "„UniRegional“ wird in den Markenfarben angezeigt.",
   "City box title": "Titel der Stadtauswahl",
   "City box text": "Text der Stadtauswahl",
   "Companies screen": "Unternehmen-Seite",

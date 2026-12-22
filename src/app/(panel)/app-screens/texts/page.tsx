@@ -11,13 +11,13 @@ import type { ScreenTexts } from "@/lib/types";
 
 type Key = keyof ScreenTexts;
 type Field = { k: Key; label: string; long?: boolean; help?: string };
-type Section = { title: string; subtitle: string; icon: React.ReactNode; tone?: "teal" | "orange"; fields: Field[] };
+type Section = { title: string; subtitle: string; icon: React.ReactNode; tone?: "teal" | "violet"; fields: Field[] };
 
 const SECTIONS: Section[] = [
   {
     title: "Start screen", subtitle: "Texts on the app's home screen.", icon: <Home />, fields: [
       { k: "welcomePill", label: "Badge" },
-      { k: "startTitle", label: "Title", help: "\"Abi Azubi\" is shown in the brand colours." },
+      { k: "startTitle", label: "Title", help: "\"UniRegional\" is shown in the brand colours." },
       { k: "startBody", label: "Description", long: true },
       { k: "startCardTitle", label: "City box title" },
       { k: "startCardSub", label: "City box text", long: true },
@@ -28,7 +28,7 @@ const SECTIONS: Section[] = [
     { k: "companiesHeadTitle", label: "Title" }, { k: "companiesHeadSub", label: "Description", long: true }] },
   { title: "Jobs screen", subtitle: "Header of the jobs list.", icon: <Work />, fields: [
     { k: "jobsHeadTitle", label: "Title" }, { k: "jobsHeadSub", label: "Description", long: true }] },
-  { title: "Favourites screen", subtitle: "Header of the favourites.", icon: <Favorite />, tone: "orange", fields: [
+  { title: "Favourites screen", subtitle: "Header of the favourites.", icon: <Favorite />, tone: "violet", fields: [
     { k: "favoritesTitle", label: "Title" }, { k: "favoritesSub", label: "Description", long: true }] },
 ];
 
