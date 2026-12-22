@@ -73,11 +73,17 @@ export default function PanelLayout({ children }: { children: React.ReactNode })
   const nav = (
     <Box sx={{ height: "100%", display: "flex", flexDirection: "column", background: `linear-gradient(180deg, ${BRAND.tealDark}, #00444C)`, color: "#fff" }}>
       <Box sx={{ px: 2.5, py: 2.2 }}><Logo onDark height={48} /></Box>
-      <List sx={{ px: 1.5, pt: 1, flex: 1, overflowY: "auto" }}>
+      <List sx={{
+        px: 1.5, pt: 0.5, flex: 1, minHeight: 0, overflowY: "auto",
+        // Only the menu scrolls (the logo stays); thin, subtle scrollbar on the dark background
+        scrollbarWidth: "thin", scrollbarColor: "rgba(255,255,255,0.25) transparent",
+        "&::-webkit-scrollbar": { width: 6 },
+        "&::-webkit-scrollbar-thumb": { bgcolor: "rgba(255,255,255,0.25)", borderRadius: 3 },
+      }}>
         {items.map((it, i) => (
           <Box key={it.href}>
           {it.section && it.section !== items[i - 1]?.section && (
-            <Typography sx={{ px: 1.5, pt: 2.2, pb: 0.8, fontSize: 10.5, fontWeight: 700, letterSpacing: 1, textTransform: "uppercase", color: "rgba(255,255,255,0.45)" }}>{t(it.section)}</Typography>
+            <Typography sx={{ px: 1.5, pt: 1.6, pb: 0.6, fontSize: 10.5, fontWeight: 700, letterSpacing: 1, textTransform: "uppercase", color: "rgba(255,255,255,0.45)" }}>{t(it.section)}</Typography>
           )}
           <ListItemButton
             component={Link}
@@ -85,7 +91,7 @@ export default function PanelLayout({ children }: { children: React.ReactNode })
             onClick={() => setOpen(false)}
             selected={path === it.href || path.startsWith(it.href + "/")}
             sx={{
-              position: "relative", borderRadius: "12px", mb: 0.5, py: 1.1, color: "rgba(255,255,255,0.72)",
+              position: "relative", borderRadius: "12px", mb: 0.25, py: 0.85, color: "rgba(255,255,255,0.72)",
               transition: "all .2s cubic-bezier(.2,.8,.2,1)",
               "& .MuiListItemIcon-root": { transition: "color .2s" },
               "&::before": { content: '""', position: "absolute", left: -12, top: "22%", bottom: "22%", width: 4, borderRadius: "0 4px 4px 0", bgcolor: BRAND.violet, opacity: 0, transition: "opacity .2s" },
