@@ -29,6 +29,7 @@ export interface DashboardData {
   recentJobs: { _id: string; title: string; status: Status; createdAt: string; company?: { name: string } }[];
 }
 export interface ScreenTexts {
+  welcomeTitle: string; welcomeSub: string; welcomeBtn: string; welcomeEmployerText: string; welcomeEmployerLink: string;
   welcomePill: string; startTitle: string; startBody: string; startCardTitle: string; startCardSub: string; startSearchBtn: string;
   companiesHeadTitle: string; companiesHeadSub: string; jobsHeadTitle: string; jobsHeadSub: string; favoritesTitle: string; favoritesSub: string;
 }

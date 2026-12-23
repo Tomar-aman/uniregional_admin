@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
 import { Alert, Box, Button, CircularProgress, Skeleton, TextField } from "@mui/material";
-import { Home, Business, Work, Favorite, SaveOutlined } from "@mui/icons-material";
+import { Home, Business, Work, Favorite, SaveOutlined, Smartphone } from "@mui/icons-material";
 import PageHeader from "@/components/PageHeader";
 import FormCard from "@/components/FormCard";
 import { api, ApiError, errMsg } from "@/lib/api";
@@ -14,6 +14,15 @@ type Field = { k: Key; label: string; long?: boolean; help?: string };
 type Section = { title: string; subtitle: string; icon: React.ReactNode; tone?: "teal" | "violet"; fields: Field[] };
 
 const SECTIONS: Section[] = [
+  {
+    title: "Welcome screen", subtitle: "First screen after the splash: continue as user or log in as a company.", icon: <Smartphone />, fields: [
+      { k: "welcomeTitle", label: "Title" },
+      { k: "welcomeBtn", label: "Button text" },
+      { k: "welcomeSub", label: "Description", long: true },
+      { k: "welcomeEmployerText", label: "Company access text" },
+      { k: "welcomeEmployerLink", label: "Company login link" },
+    ],
+  },
   {
     title: "Start screen", subtitle: "Texts on the app's home screen.", icon: <Home />, fields: [
       { k: "welcomePill", label: "Badge" },
